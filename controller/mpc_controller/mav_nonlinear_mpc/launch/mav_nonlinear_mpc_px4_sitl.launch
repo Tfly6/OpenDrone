@@ -1,0 +1,15 @@
+<launch>
+  <node name="mav_nonlinear_mpc" pkg="mav_nonlinear_mpc" type="nonlinear_mpc_node" respawn="true" clear_params="true" output="screen">
+    <remap from="odometry" to="/mavros/local_position/odom" />
+
+    <rosparam file="$(find mav_nonlinear_mpc)/config/default.yaml" />
+    <rosparam file="$(find mav_disturbance_observer)/resources/disturbance_observer_iris.yaml"/>
+
+    <param name="debug" value="true" />
+
+    <param name="geo_fence/x" value="50.0"/>
+    <param name="geo_fence/y" value="50.0"/>
+    <param name="geo_fence/z" value="6.0"/>
+
+  </node>
+</launch>
